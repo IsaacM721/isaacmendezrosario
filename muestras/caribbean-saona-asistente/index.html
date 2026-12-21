@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Asistente de WhatsApp para Caribbean Saona · Demo de Magna Web</title>
+<meta name="claude:search" content="Demo animada preparada por Magna Web para Caribbean Saona: un asistente de WhatsApp que atiende a un cliente en inglés a media mañana mientras el equipo está en Saona, responde precio, horario y recogida, toma los datos, envía el link de pago y anota la reserva en una hoja. Datos de ejemplo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#0b4f6c;--sea-2:#e6f1f5;--ink:#14202b;--muted:#566472;--line:#d5dee5;--sand:#f7f3ea;--wa-bg:#efeae2;--wa-head:#075e54;--out:#d9fdd3;--ok:#1f7a4d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Public Sans',system-ui,sans-serif;background:var(--sand);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 2rem;border-bottom:1px solid var(--line);background:#fff}
+.top b{font-size:1.05rem}.top span{font-size:.85rem;color:var(--muted)}
+.stage{flex:1;display:grid;grid-template-columns:400px 1fr;gap:2.5rem;padding:1.75rem 2rem;max-width:1180px;width:100%;margin:0 auto;align-items:start}
+.phone{background:var(--wa-bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;height:600px;display:flex;flex-direction:column;box-shadow:0 20px 40px -24px rgba(20,32,43,.4)}
+.head{display:flex;align-items:center;gap:.7rem;background:var(--wa-head);color:#fff;padding:.75rem 1rem}
+.head i{width:2.2rem;height:2.2rem;border-radius:50%;background:#fff;color:var(--wa-head);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.8rem}
+.head b{display:block;font-size:.95rem}.head small{font-size:.76rem;opacity:.85}
+.chat{flex:1;overflow:hidden;padding:.9rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.45rem}
+.m{max-width:85%;padding:.5rem .7rem .35rem;border-radius:8px;font-size:.88rem;line-height:1.4;box-shadow:0 1px 0 rgba(0,0,0,.08);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.m.show{opacity:1;transform:none}
+.m.in{background:#fff;align-self:flex-start}
+.m.out{background:var(--out);align-self:flex-end}
+.m time{display:block;text-align:right;font-size:.68rem;color:#667781;margin-top:.15rem}
+.pay{display:block;margin-top:.35rem;color:#027eb5;text-decoration:underline}
+.typing{align-self:flex-end;background:var(--out);border-radius:8px;padding:.55rem .8rem;display:none}
+.typing.show{display:flex;gap:.25rem}
+.typing span{width:.4rem;height:.4rem;border-radius:50%;background:#7a9a7f;animation:b 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.side{display:grid;gap:1.25rem}
+.clock{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.clock strong{font-size:2rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.clock p{font-size:.9rem;color:var(--muted);text-align:right}
+.clock p b{display:block;color:var(--sea);font-size:.95rem}
+.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.25rem;min-height:5.6rem}
+.step small{font-size:.75rem;font-weight:600;color:var(--sea);text-transform:uppercase;letter-spacing:.06em}
+.step p{font-size:1.15rem;font-weight:600;margin-top:.3rem;line-height:1.35}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sheet h3{font-size:.9rem;padding:.8rem 1.1rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.sheet h3 span{font-weight:500;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line)}
+th{background:var(--sea-2);font-weight:600;color:var(--sea)}
+tr.new{background:#fff8d6;transition:background 2s}
+tr.new.done{background:#fff}
+.st{display:inline-block;padding:.1rem .45rem;border-radius:4px;background:#e3f3ea;color:var(--ok);font-weight:600;font-size:.75rem}
+.st.wait{background:#fdf0d5;color:#8a5a00}
+.note{font-size:.8rem;color:var(--muted);text-align:center;padding:0 2rem 1.25rem}
+button{font:inherit;font-weight:600;border:1px solid var(--sea);color:var(--sea);background:#fff;border-radius:6px;padding:.45rem .9rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.m{transition:none;opacity:1;transform:none}.typing span{animation:none;opacity:.7}tr.new{transition:none}}
+@media(max-width:900px){.stage{grid-template-columns:1fr}.phone{height:540px}}
+</style>
+</head>
+<body>
+<div class="top"><div><b>Asistente de WhatsApp · Caribbean Saona</b><br><span>Demo de Magna Web con datos de ejemplo</span></div><button id="replay" type="button">Ver de nuevo</button></div>
+<div class="stage">
+  <div class="phone" aria-label="Conversación de ejemplo en WhatsApp">
+    <div class="head"><i>CS</i><div><b>Caribbean Saona</b><small>en línea</small></div></div>
+    <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Mensajes del chat"><div class="typing" id="typing" aria-hidden="true"><span></span><span></span><span></span></div></div>
+  </div>
+  <div class="side">
+    <div class="clock"><strong id="clk">11:20 a. m.</strong><p><b id="who">Su equipo está en Saona</b><span id="sub">Nadie de la oficina puede contestar</span></p></div>
+    <div class="step"><small>Qué hace el asistente</small><p id="step">Un cliente escribe en inglés desde su hotel en Bávaro.</p></div>
+    <div class="sheet"><h3>Hoja de reservas <span>se llena sola</span></h3>
+      <table><thead><tr><th>Fecha</th><th>Cliente</th><th>Pax</th><th>Recogida</th><th>Pago</th></tr></thead>
+      <tbody id="rows"><tr><td>Mar 22</td><td>Familia Pérez</td><td>4</td><td>Hotel en Bayahíbe, 7:30</td><td><span class="st">Pagado</span></td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+<p class="note">Precios, horarios y puntos de recogida de ejemplo. Al configurarlo usamos los suyos, y el cobro sigue con su link de AZUL.</p>
+<script>
+const S=[
+ [800,'step','Un cliente escribe en inglés desde su hotel en Bávaro.'],
+ [600,'in','Hi! How much is the Saona tour for 2 adults tomorrow?','11:20'],
+ [500,'typing'],
+ [1600,'out','Hi! Thanks for writing to Caribbean Saona 🌴 The full-day Saona tour is <b>US$ 95 per adult</b> (example price): catamaran, speedboat, natural pool and buffet lunch. Which hotel are you staying at?','11:20'],
+ [300,'step','Responde en su idioma al momento: precio, qué incluye y dónde lo recogen.'],
+ [1400,'in','Hotel in Bávaro, near Los Corales','11:21'],
+ [500,'typing'],
+ [1500,'out','Perfect! Pickup in Bávaro is at <b>7:00 a.m.</b> in your hotel lobby, and you are back around 5:30 p.m. What name should I put the booking under?','11:21'],
+ [300,'step','Le da la hora de recogida según la zona y pide los datos de la reserva.'],
+ [1400,'in','John Miller, 2 adults','11:22'],
+ [500,'typing'],
+ [1500,'out','Thank you, John! Your total is <b>US$ 190</b>. You can pay securely here:<span class="pay">Link de pago AZUL</span>','11:22'],
+ [300,'row'],
+ [200,'step','Envía su link de pago de AZUL y anota la reserva en la hoja.'],
+ [1800,'in','Paid ✅','11:24'],
+ [500,'typing'],
+ [1300,'out','Payment received. See you tomorrow at 7:00 a.m. in the lobby! I\'ll send you a reminder tonight.','11:24'],
+ [200,'paid'],
+ [300,'step','Confirma el pago y programa el recordatorio de la noche antes.'],
+ [2200,'five'],
+ [300,'step','A las 5 p. m. su equipo encuentra la reserva hecha y cobrada, sin un mensaje pendiente.'],
+ [4000,'end']
+];
+const chat=document.getElementById('chat'),typing=document.getElementById('typing'),rows=document.getElementById('rows');
+let timers=[];
+function msg(cls,html,t){const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html+'<time>'+t+'</time>';chat.insertBefore(d,typing);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('show')));document.getElementById('clk').textContent=t.replace(/^(\d+):(\d+)$/,'$1:$2 a. m.');}
+function run(){timers.forEach(clearTimeout);timers=[];chat.querySelectorAll('.m').forEach(n=>n.remove());const r=document.getElementById('newrow');if(r)r.remove();
+ document.getElementById('clk').textContent='11:20 a. m.';document.getElementById('who').textContent='Su equipo está en Saona';document.getElementById('sub').textContent='Nadie de la oficina puede contestar';
+ let t=0;for(const s of S){t+=s[0];timers.push(setTimeout(()=>{typing.classList.remove('show');
+  if(s[1]==='step')document.getElementById('step').textContent=s[2];
+  else if(s[1]==='typing')typing.classList.add('show');
+  else if(s[1]==='in'||s[1]==='out')msg(s[1],s[2],s[3]);
+  else if(s[1]==='row'){const tr=document.createElement('tr');tr.id='newrow';tr.className='new';tr.innerHTML='<td>Mar 22</td><td>John Miller</td><td>2</td><td>Bávaro, 7:00</td><td><span class="st wait" id="ps">Link enviado</span></td>';rows.prepend(tr);}
+  else if(s[1]==='paid'){const p=document.getElementById('ps');p.textContent='Pagado';p.className='st';timers.push(setTimeout(()=>{const nr=document.getElementById('newrow');if(nr)nr.classList.add('done');},400));}
+  else if(s[1]==='five'){document.getElementById('clk').textContent='5:05 p. m.';document.getElementById('who').textContent='El equipo vuelve de Saona';document.getElementById('sub').textContent='La reserva ya está hecha y pagada';}
+ },t));}}
+document.getElementById('replay').onclick=run;run();
+</script>
+</body>
+</html>
