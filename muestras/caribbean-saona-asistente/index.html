@@ -52,6 +52,7 @@ tr.new.done{background:#fff}
 .st.wait{background:#fdf0d5;color:#8a5a00}
 .note{font-size:.8rem;color:var(--muted);text-align:center;padding:0 2rem 1.25rem}
 button{font:inherit;font-weight:600;border:1px solid var(--sea);color:var(--sea);background:#fff;border-radius:6px;padding:.45rem .9rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.m{transition:none;opacity:1;transform:none}.typing span{animation:none;opacity:.7}tr.new{transition:none}}
 @media(max-width:900px){.stage{grid-template-columns:1fr}.phone{height:540px}}
 </style>
 </head>
@@ -60,7 +61,7 @@ button{font:inherit;font-weight:600;border:1px solid var(--sea);color:var(--sea)
 <div class="stage">
   <div class="phone" aria-label="Conversación de ejemplo en WhatsApp">
     <div class="head"><i>CS</i><div><b>Caribbean Saona</b><small>en línea</small></div></div>
-    <div class="chat" id="chat"><div class="typing" id="typing"><span></span><span></span><span></span></div></div>
+    <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Mensajes del chat"><div class="typing" id="typing" aria-hidden="true"><span></span><span></span><span></span></div></div>
   </div>
   <div class="side">
     <div class="clock"><strong id="clk">11:20 a. m.</strong><p><b id="who">Su equipo está en Saona</b><span id="sub">Nadie de la oficina puede contestar</span></p></div>
@@ -107,7 +108,7 @@ function run(){timers.forEach(clearTimeout);timers=[];chat.querySelectorAll('.m'
   else if(s[1]==='typing')typing.classList.add('show');
   else if(s[1]==='in'||s[1]==='out')msg(s[1],s[2],s[3]);
   else if(s[1]==='row'){const tr=document.createElement('tr');tr.id='newrow';tr.className='new';tr.innerHTML='<td>Mar 22</td><td>John Miller</td><td>2</td><td>Bávaro, 7:00</td><td><span class="st wait" id="ps">Link enviado</span></td>';rows.prepend(tr);}
-  else if(s[1]==='paid'){const p=document.getElementById('ps');p.textContent='Pagado';p.className='st';setTimeout(()=>document.getElementById('newrow').classList.add('done'),400);}
+  else if(s[1]==='paid'){const p=document.getElementById('ps');p.textContent='Pagado';p.className='st';timers.push(setTimeout(()=>{const nr=document.getElementById('newrow');if(nr)nr.classList.add('done');},400));}
   else if(s[1]==='five'){document.getElementById('clk').textContent='5:05 p. m.';document.getElementById('who').textContent='El equipo vuelve de Saona';document.getElementById('sub').textContent='La reserva ya está hecha y pagada';}
  },t));}}
 document.getElementById('replay').onclick=run;run();
